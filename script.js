@@ -1,5 +1,5 @@
 // Centralize the destination here so the ad link can be changed in one place.
-const DESTINATION_URL = "https://seu-destino-aqui.com.br";
+const DESTINATION_URL = "https://bubbllenatallino.com/";
 const META_CONFIG_ENDPOINT = "/api/meta-config";
 const META_EVENT_ENDPOINT = "/api/meta-event";
 const META_EVENT_NAME = "Purchase";
