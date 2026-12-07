@@ -38,12 +38,13 @@ module.exports = async function handler(request, response) {
     ? body.eventSourceUrl.slice(0, 2048)
     : "https://presell-natalino.vercel.app/";
 
-  const customData = { content_name: "Bubble Natalina" };
-  const purchaseValue = Number(process.env.META_PURCHASE_VALUE);
-  if (Number.isFinite(purchaseValue) && purchaseValue > 0) {
-    customData.value = purchaseValue;
-    customData.currency = process.env.META_PURCHASE_CURRENCY || "BRL";
-  }
+  const configuredValue = Number(process.env.META_PURCHASE_VALUE || "1");
+  const purchaseValue = Number.isFinite(configuredValue) && configuredValue > 0 ? configuredValue : 1;
+  const customData = {
+    content_name: "Bubble Natalina",
+    value: purchaseValue,
+    currency: process.env.META_PURCHASE_CURRENCY || "BRL",
+  };
 
   const graphVersion = process.env.META_GRAPH_API_VERSION || "v27.0";
   const graphUrl = `https://graph.facebook.com/${graphVersion}/${encodeURIComponent(pixelId)}/events?access_token=${encodeURIComponent(accessToken)}`;

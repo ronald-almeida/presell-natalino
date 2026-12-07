@@ -3,6 +3,8 @@ const DESTINATION_URL = "https://seu-destino-aqui.com.br";
 const META_CONFIG_ENDPOINT = "/api/meta-config";
 const META_EVENT_ENDPOINT = "/api/meta-event";
 const META_EVENT_NAME = "Purchase";
+const META_PURCHASE_VALUE = 1;
+const META_PURCHASE_CURRENCY = "BRL";
 
 const createEventId = () => {
   if (window.crypto?.randomUUID) return window.crypto.randomUUID();
@@ -73,7 +75,16 @@ const sendConversionsApiEvent = (eventId) => {
 const trackPurchase = (eventId) => {
   metaPixelReady.then(() => {
     if (typeof window.fbq === "function") {
-      window.fbq("track", META_EVENT_NAME, { content_name: "Bubble Natalina" }, { eventID: eventId });
+      window.fbq(
+        "track",
+        META_EVENT_NAME,
+        {
+          content_name: "Bubble Natalina",
+          value: META_PURCHASE_VALUE,
+          currency: META_PURCHASE_CURRENCY,
+        },
+        { eventID: eventId },
+      );
     }
   });
 };
