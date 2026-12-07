@@ -7,11 +7,6 @@ document.querySelectorAll("[data-destination-link]").forEach((link) => {
   link.addEventListener("click", (event) => {
     if (DESTINATION_URL.includes("seu-destino-aqui")) {
       event.preventDefault();
-      const hint = document.querySelector("[data-link-hint]");
-      if (hint) {
-        hint.textContent = "Edite o destino no arquivo script.js antes de publicar.";
-        hint.style.color = "#ffe3a0";
-      }
     }
   });
 });
